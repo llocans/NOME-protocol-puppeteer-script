@@ -13,10 +13,11 @@ import puppeteer from 'puppeteer';
   await page.waitForSelector(claimButtonSelector, { visible: true });
 
   await new Promise(resolve => setTimeout(resolve, 2000));
-  
+
   const button = await page.$(claimButtonSelector);
   if (button) {
     await button.click();
   }
+  
 
 })();
