@@ -8,16 +8,25 @@ import puppeteer from 'puppeteer';
   await page.goto('https://app.nome.gg/claim');
   await page.setViewport({ width: 1920, height: 1080 });
 
-  // Selector for the Claim button in the provided column1 element
-  const claimButtonSelector = '.card.pool_type_nome-honey.pool_variant_claim .button.button_type_primary.button_size_s:not([disabled])';
-  await page.waitForSelector(claimButtonSelector, { visible: true });
+  const runScript = async () => {
+    const column1 = '.card.pool_type_nome-honey.pool_variant_claim .button.button_type_primary.button_size_s:not([disabled])';
+    const column2 = '.card.pool_type_usdb-honey.pool_variant_claim .button.button_type_primary.button_size_s:not([disabled])';
 
-  await new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise(resolve => setTimeout(resolve, 2000));
 
-  const button = await page.$(claimButtonSelector);
-  if (button) {
-    await button.click();
-  }
-  
+    const button1 = await page.$(column1);
+    if (button1) {
+      await button1.click();
+    }
 
+    await new Promise(resolve => setTimeout(resolve, 15000));
+
+    const button2 = await page.$(column2);
+    if (button2) {
+      await button2.click();
+    }
+  };
+
+  await runScript();
+  setInterval(runScript, 43000);
 })();
