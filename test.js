@@ -171,7 +171,7 @@ import puppeteer from 'puppeteer';
 
 
     /*** REPEAT ***/
-    setTimeout(runAutomation, 30000);
+    setTimeout(runAutomation, 720000); // 12 minutes for repeat, ~15 minutes total
   };
 
   runAutomation();
