@@ -1,7 +1,7 @@
 import puppeteer from 'puppeteer';
 
 (async () => {
-  const browserURL = 'http://localhost:9222'; // Connect to existing Chrome instance
+  const browserURL = 'http://localhost:9222';
   const browser = await puppeteer.connect({ browserURL });
 
   const page1 = await browser.newPage();
@@ -10,18 +10,18 @@ import puppeteer from 'puppeteer';
 
 
   await page1.goto('https://app.nome.gg/claim');
-  // await page1.setViewport({ width: 1920, height: 1080 });
-  await page1.setViewport({ width: 1024, height: 768 });
+  await page1.setViewport({ width: 1920, height: 1080 });
+  // await page1.setViewport({ width: 1024, height: 768 });
 
 
   await page2.goto('https://hub.berachain.com/pools/0x54270bea720a79db0a34645053b02740ebcbfad5000200000000000000000097/deposit/');
-  // await page2.setViewport({ width: 1920, height: 1080 });
-  await page2.setViewport({ width: 1024, height: 768 });
+  await page2.setViewport({ width: 1920, height: 1080 });
+  // await page2.setViewport({ width: 1024, height: 768 });
 
 
   await page3.goto('https://app.nome.gg/stake?type=nome-honey');
-  // await page3.setViewport({ width: 1920, height: 1080 });
-  await page3.setViewport({ width: 1024, height: 768 });
+  await page3.setViewport({ width: 1920, height: 1080 });
+  // await page3.setViewport({ width: 1024, height: 768 });
 
 
   const metamaskExtensionId = 'nkbihfbeogaeaoehlefnkodbefgpgknn';
@@ -33,7 +33,9 @@ import puppeteer from 'puppeteer';
     /***  MetaMask ***/
   const confirmMetaMask = async () => {
     const pages = await browser.pages();
-    const mmPage = pages.find(p => p.url().startsWith(`chrome-extension://${metamaskExtensionId}`) && (p.url().includes('home.html') || p.url().includes('notification.html')));
+    const mmPage = pages.find(p => 
+      p.url().startsWith(`chrome-extension://${metamaskExtensionId}`) 
+      && (p.url().includes('home.html') || p.url().includes('notification.html')));
     if (mmPage) {
       let retries = 4;
       while (retries > 0) {
@@ -65,9 +67,10 @@ import puppeteer from 'puppeteer';
     const connect1WalletButton = await page1.$(connect1WalletButtonSelector);
     if (connect1WalletButton) {
       await connect1WalletButton.click();
-      await page1.waitForSelector('text=MetaMask');
       await new Promise(resolve => setTimeout(resolve, 3000));
-      await page1.click('text=MetaMask');
+      await page1.waitForSelector('text=MetaMask'); // This just clicks the 4th option
+      await new Promise(resolve => setTimeout(resolve, 3000));
+      await page1.click('text=MetaMask'); // This just clicks the 4th option
       await new Promise(resolve => setTimeout(resolve, 5000));
       await confirmMetaMask();
       await new Promise(resolve => setTimeout(resolve, 5000));
