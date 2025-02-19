@@ -85,6 +85,9 @@ import puppeteer from 'puppeteer';
 
     await new Promise(resolve => setTimeout(resolve, 30000)); 
 
+    await page1.reload({ waitUntil: 'networkidle2' });
+    await new Promise(resolve => setTimeout(resolve, 5000));
+
     await page1.waitForSelector(usdbHoneySelector, { timeout: 30000 });
     const usdbHoneyButton = await page1.$(usdbHoneySelector);
     if (usdbHoneyButton) {
