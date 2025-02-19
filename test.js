@@ -10,13 +10,19 @@ import puppeteer from 'puppeteer';
 
 
   await page1.goto('https://app.nome.gg/claim');
-  await page1.setViewport({ width: 1920, height: 1080 });
+  // await page1.setViewport({ width: 1920, height: 1080 });
+  await page1.setViewport({ width: 1024, height: 768 });
+
 
   await page2.goto('https://hub.berachain.com/pools/0x54270bea720a79db0a34645053b02740ebcbfad5000200000000000000000097/deposit/');
-  await page2.setViewport({ width: 1920, height: 1080 });
+  // await page2.setViewport({ width: 1920, height: 1080 });
+  await page2.setViewport({ width: 1024, height: 768 });
+
 
   await page3.goto('https://app.nome.gg/stake?type=nome-honey');
-  await page3.setViewport({ width: 1920, height: 1080 });
+  // await page3.setViewport({ width: 1920, height: 1080 });
+  await page3.setViewport({ width: 1024, height: 768 });
+
 
   const metamaskExtensionId = 'nkbihfbeogaeaoehlefnkodbefgpgknn';
   const metamaskConfirmSelectors = [
@@ -85,6 +91,9 @@ import puppeteer from 'puppeteer';
 
     await new Promise(resolve => setTimeout(resolve, 30000)); 
 
+    await page1.reload({ waitUntil: 'networkidle2' });
+    await new Promise(resolve => setTimeout(resolve, 5000)); 
+    
     await page1.waitForSelector(usdbHoneySelector, { timeout: 30000 });
     const usdbHoneyButton = await page1.$(usdbHoneySelector);
     if (usdbHoneyButton) {
